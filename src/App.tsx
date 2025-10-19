@@ -1,26 +1,43 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useEffect } from 'react';
+import { Layout } from 'antd';
+import PodList from './components/PodList';
+import PodForm from './components/PodForm';
+import CommandRunner from './components/CommandRunner';
+import axios from 'axios';
 
-function App() {
+const { Header, Content, Footer } = Layout;
+
+const App: React.FC = () => {
+  const [pods, setPods] = useState<any[]>([]);
+
+  const fetchPods = async () => {
+    try {
+      const res = await axios.get('http://localhost:3000/api/pods');
+      setPods(res.data);
+    } catch (error) {
+      console.error('Fetch pods error:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchPods();
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Layout style={{ minHeight: '100vh' }}>
+      <Header style={{ color: 'white', fontSize: '1.5rem' }}>
+        Kubernetes Pod Management
+      </Header>
+      <Content style={{ padding: '24px 48px' }}>
+        <PodForm onCreated={fetchPods} />
+        <PodList pods={pods} onDeleted={fetchPods} />
+        <CommandRunner />
+      </Content>
+      <Footer style={{ textAlign: 'center' }}>
+        © {new Date().getFullYear()} Task 3 Web UI
+      </Footer>
+    </Layout>
   );
-}
+};
 
 export default App;

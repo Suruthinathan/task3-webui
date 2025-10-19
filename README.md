@@ -1,46 +1,156 @@
-# Getting Started with Create React App
+# Task 3 – Kubernetes Pod Management Web UI
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Candidate Name:** Suruthi M S
 
-## Available Scripts
+This repository contains the **React + TypeScript + Ant Design frontend** for managing Kubernetes pods.  
+It is connected to the backend application (Task 1) that provides REST APIs for tasks/pods.  
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## **Table of Contents**
+1. [Overview](#overview)  
+2. [Technologies Used](#technologies-used)  
+3. [Project Structure](#project-structure)  
+4. [Setup & Run](#setup--run)  
+5. [Features](#features)  
+6. [Screenshots](#screenshots)  
+7. [Usage Instructions](#usage-instructions)  
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## **Overview**
+This Web UI allows you to:  
+- Create a new Kubernetes pod  
+- View all pods in a table  
+- Search pods by name  
+- Delete pods  
+- Run commands in Kubernetes pods and view output  
 
-### `npm test`
+The frontend dynamically updates pod lists and command outputs using API calls.  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## **Technologies Used**
+- React 19  
+- TypeScript  
+- Ant Design  
+- Axios (for HTTP requests)  
+- Node.js & npm  
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## **Project Structure**
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+task3-webui/
+├── src/
+│   ├── components/
+│   │   ├── PodForm.tsx        # Form to create pods
+│   │   ├── PodList.tsx        # Table to view, search, delete pods
+│   │   └── CommandRunner.tsx  # Run commands & show output
+│   ├── App.tsx                # Main layout combining components
+│   └── api.ts                 # Axios API setup (optional)
+├── public/
+├── package.json
+├── tsconfig.json
+└── README.md
 
-### `npm run eject`
+````
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+---
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## **Setup & Run**
+1. Clone the repository:
+```bash
+git clone <your-repo-url>
+cd task3-webui
+````
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+2. Install dependencies:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+npm install
+```
 
-## Learn More
+3. Start the development server:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm start
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+4. Open the app in your browser:
+   [http://localhost:3000](http://localhost:3000)
+
+> **Note:** Ensure that the backend (Task 1 API) is running and accessible at the configured API URL. Adjust `axios` baseURL if necessary.
+
+---
+
+## **Features**
+
+| Feature            | Description                                                     |
+| ------------------ | --------------------------------------------------------------- |
+| **Create Pod**     | Fill in `Pod Name` and `Image` in the form to create a new pod. |
+| **View Pods**      | Table displays all pods with `Name` and `Status`.               |
+| **Search Pods**    | Filter pods dynamically by typing in the search box.            |
+| **Delete Pod**     | Remove pods from the list with the Delete button.               |
+| **Command Runner** | Run shell commands inside Kubernetes pods and view output.      |
+
+---
+
+## **Screenshots**
+
+> All screenshots include **system date/time** and **candidate name**.
+
+1. **Pod Creation Form**
+   ![Pod Creation](screenshots/pod-creation.png)
+
+2. **Pod List / Table**
+   ![Pod List](screenshots/pod-list.png)
+   ![Pod List](screenshots/multiple-pod-creation.png)
+
+
+3. **Search Function**
+   ![Pod Search](screenshots/pod-search.png)
+
+4. **Delete Pod**
+   ![Pod Delete](screenshots/pod-delete.png)
+
+5. **Command Runner**
+   ![Command Runner](screenshots/command-runner.png)
+
+---
+
+## **Usage Instructions**
+
+1. **Create Pod:**
+
+   * Enter pod name and image, then click `Create Pod`.
+   * Pod list updates automatically.
+
+2. **View / Search Pods:**
+
+   * Scroll down to the table to view all pods.
+   * Use the search box to filter pods by name.
+
+3. **Delete Pod:**
+
+   * Click the `Delete` button next to a pod.
+   * Pod is removed and table updates automatically.
+
+4. **Run Commands:**
+
+   * Type a command in the command runner input (e.g., `kubectl get pods`).
+   * Click `Run Command`.
+   * Output will appear in the box below.
+
+---
+
+This README already covers:
+
+- ✅ Project overview  
+- ✅ Setup & run instructions  
+- ✅ Features  
+- ✅ Screenshots with placeholders  
+- ✅ Usage instructions  
+
+
