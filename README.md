@@ -1,6 +1,9 @@
 # Task 3 – Kubernetes Pod Management Web UI
 
-**Candidate Name:** Suruthi M S
+## Author
+**Name:** Suruthi M S  
+**GitHub:** https://github.com/Suruthinathan  
+**Email:** suruthi1425@gmail.com
 
 This repository contains the **React + TypeScript + Ant Design frontend** for managing Kubernetes pods.  
 It is connected to the backend application (Task 1) that provides REST APIs for tasks/pods.  
@@ -144,13 +147,4 @@ npm start
    * Output will appear in the box below.
 
 ---
-
-This README already covers:
-
-- ✅ Project overview  
-- ✅ Setup & run instructions  
-- ✅ Features  
-- ✅ Screenshots with placeholders  
-- ✅ Usage instructions  
-
 
